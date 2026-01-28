@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* style.scss (append) */
+:root {
+  --brand-teal: #083a3a;
+  --brand-blue: #1f6fbf;
+  --page-ghost: #f7f7f8;
+}
+
+.bg-page-ghost {
+  background: var(--page-ghost);
+}
+
+.bg-brand-teal {
+  background-color: var(--brand-teal);
+}
+.text-brand-blue {
+  color: var(--brand-blue);
+}
+
+/* subtle card shadow like your screenshot */
+.shadow-2xl {
+  box-shadow: 0 20px 40px rgba(14, 30, 37, 0.06);
+}
+
+.icon-heart {
+  color: #888; /* normal grey color */
+  transition: color 0.25s ease;
+  cursor: pointer;
+}
+
+.icon-heart.active {
+  color: red; /* red when active */
+}

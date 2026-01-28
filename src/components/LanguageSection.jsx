@@ -1,0 +1,63 @@
+// src/components/LanguageSection.jsx
+import React from "react";
+import { Plus, Trash } from "lucide-react";
+
+const SectionHeader = ({ title, actions }) => (
+  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between items-start gap-2">
+    <h3 className="text-lg font-semibold text-slate-800">{title}</h3>
+    <div className="flex items-center gap-2">{actions}</div>
+  </div>
+);
+
+export default function LanguageSection({ languages, onAdd, onDelete }) {
+  return (
+    <div className="bg-white border border-gray-100 rounded-2xl p-4 sm:p-6 shadow-sm w-full text-left">
+      <SectionHeader
+        title="Languages"
+        actions={
+          <button
+            onClick={onAdd}
+            className="flex items-center gap-2 px-3 py-1 bg-teal-600 text-white rounded text-sm"
+          >
+            <Plus size={14} /> Add
+          </button>
+        }
+      />
+      <div className="mt-4 space-y-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {languages.length === 0 ? (
+          <div className="text-sm text-slate-500">No languages listed.</div>
+        ) : (
+          languages.map((l) => (
+            <div
+              key={l.id ?? l._id}
+              className="flex items-center justify-between border border-gray-100 rounded p-3"
+            >
+              <div>
+                <div className="text-sm font-medium">
+                  Language:{" "}
+                  <span className="font-medium text-slate-800">
+                    {l.language || l.name || "—"}
+                  </span>
+                </div>
+                <div className="text-xs text-slate-500">
+                  Proficiency:{" "}
+                  <span className="font-medium">
+                    {l.proficiency || "—"}
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <button
+                  onClick={() => onDelete(l.id ?? l._id)}
+                  className="p-2 rounded hover:bg-gray-100 text-red-600"
+                >
+                  <Trash size={14} />
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
